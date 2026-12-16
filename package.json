@@ -15,10 +15,19 @@
   "engines": {
     "node": ">=22"
   },
+  "//": [
+    "FIX: lodash 4.17.20 -> 4.18.1, la versión que indica OSV-Scanner para arreglar todas sus vulnerabilidades (la 4.18.0 aún tenía GHSA-f23m-r3pf-42rh)",
+    "FIX: minimist 1.2.5 -> 1.2.6, arregla la vulnerabilidad de prototype pollution",
+    "FIX: axios 1.5.1 -> 1.20.0, arregla varias vulnerabilidades (CSRF, SSRF, DoS)",
+    "FIX: body-parser lo trae Express por dentro (2.3.0). Con overrides fuerzo la 2.4.0 para arreglar GHSA-27r3-jxmh-p828"
+  ],
   "dependencies": {
     "express": "^5.1.0",
-    "lodash": "4.17.20",
-    "minimist": "1.2.5",
-    "axios": "1.5.1"
+    "lodash": "4.18.1",
+    "minimist": "1.2.6",
+    "axios": "1.20.0"
+  },
+  "overrides": {
+    "body-parser": "2.4.0"
   }
 }

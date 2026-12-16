@@ -3,6 +3,10 @@
 # lo que permite reducir el tamaño final de la imagen.
 FROM node:22-alpine
 
+# FIX: actualizo los paquetes del sistema operativo Alpine (busybox, openssl, zlib...)
+# para corregir las vulnerabilidades conocidas de la imagen base
+RUN apk update && apk upgrade --no-cache
+
 # Establece /app como directorio de trabajo dentro del contenedor.
 # Los siguientes comandos se ejecutarán tomando esta ruta como referencia.
 WORKDIR /app
